@@ -28,13 +28,16 @@ export default function Layout() {
       <header>
         <Link to="/" className="logo">
           <FaCamera />
+          
           <span>
             <b>{siteInfo.name}</b>
             <small>{siteInfo.tagline}</small>
           </span>
+          <strong style={{ color: '#ff6900' }}>Made by youssef</strong>
         </Link>
 
         <nav>
+          
           {links.map(([to, t]) => (
             <NavLink key={to} to={to} end={to === '/'}>
               {t}
