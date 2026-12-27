@@ -8,7 +8,7 @@ export default function Hero({ badge, title, accent, text, children }) {
       <p>{text}</p>
       {children}
     </section>
-  )
+  );
 }
 
 export const Head = ({ badge, title, text }) => (
@@ -17,7 +17,7 @@ export const Head = ({ badge, title, text }) => (
     <h2>{title}</h2>
     <p>{text}</p>
   </div>
-)
+);
 
 export const Stats = ({ items }) => (
   <div className="cols stats">
@@ -29,4 +29,4 @@ export const Stats = ({ items }) => (
       </div>
     ))}
   </div>
-)
+);

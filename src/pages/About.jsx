@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 import {
   FaUsers,
   FaNewspaper,
@@ -8,26 +8,26 @@ import {
   FaBolt,
   FaHandshake,
   FaRotate,
-} from 'react-icons/fa6'
-import Hero, { Head, Stats } from '../components/Hero'
-import { posts, siteInfo } from '../data'
+} from "react-icons/fa6";
+import Hero, { Head, Stats } from "../components/Hero";
+import { posts, siteInfo } from "../data";
 
 // كل كاتب مرة واحدة من غير تكرار
-const team = [...new Map(posts.map((p) => [p.author.name, p.author])).values()]
+const team = [...new Map(posts.map((p) => [p.author.name, p.author])).values()];
 
 const values = [
-  [FaBullseye, 'الجودة أولاً', 'محتوى مدروس ومكتوب بخبرة'],
-  [FaBolt, 'تركيز عملي', 'أمثلة واقعية تطبقها اليوم'],
-  [FaHandshake, 'المجتمع', 'تعلم مع آلاف المصورين'],
-  [FaRotate, 'دائماً محدث', 'أحدث الاتجاهات والممارسات'],
-]
+  [FaBullseye, "الجودة أولاً", "محتوى مدروس ومكتوب بخبرة"],
+  [FaBolt, "تركيز عملي", "أمثلة واقعية تطبقها اليوم"],
+  [FaHandshake, "المجتمع", "تعلم مع آلاف المصورين"],
+  [FaRotate, "دائماً محدث", "أحدث الاتجاهات والممارسات"],
+];
 
 const stats = [
-  [FaUsers, '+2 مليون', 'قارئ شهرياً'],
-  [FaNewspaper, '+500', 'مقالة منشورة'],
-  [FaPenNib, '+50', 'كاتب خبير'],
-  [FaBookOpen, '+15', 'تصنيف'],
-]
+  [FaUsers, "+2 مليون", "قارئ شهرياً"],
+  [FaNewspaper, "+500", "مقالة منشورة"],
+  [FaPenNib, "+50", "كاتب خبير"],
+  [FaBookOpen, "+15", "تصنيف"],
+];
 
 export default function About() {
   return (
@@ -42,7 +42,11 @@ export default function About() {
       </Hero>
 
       <section className="alt">
-        <Head badge="قيمنا" title="قيمنا" text="المبادئ التي توجه كل ما نقوم بإنشائه" />
+        <Head
+          badge="قيمنا"
+          title="قيمنا"
+          text="المبادئ التي توجه كل ما نقوم بإنشائه"
+        />
         <div className="cols">
           {values.map(([Icon, t, d]) => (
             <div key={t} className="box mid">
@@ -55,7 +59,11 @@ export default function About() {
       </section>
 
       <section>
-        <Head badge="فريقنا" title="تعرف على كتابنا" text="مصورون وكتاب شغوفون بمشاركة معرفتهم" />
+        <Head
+          badge="فريقنا"
+          title="تعرف على كتابنا"
+          text="مصورون وكتاب شغوفون بمشاركة معرفتهم"
+        />
         <div className="grid">
           {team.map((a) => (
             <div key={a.name} className="box mid">
@@ -79,5 +87,5 @@ export default function About() {
         </div>
       </section>
     </>
-  )
+  );
 }

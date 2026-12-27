@@ -1,19 +1,19 @@
-import { Link, useParams } from 'react-router-dom'
-import Markdown from 'react-markdown'
-import PostCard from '../components/PostCard'
-import NotFound from './NotFound'
-import { posts } from '../data'
+import { Link, useParams } from "react-router-dom";
+import Markdown from "react-markdown";
+import PostCard from "../components/PostCard";
+import NotFound from "./NotFound";
+import { posts } from "../data";
 
 export default function BlogDetails() {
   // بناخد الـ slug من الـ URL وندور على التدوينة
-  const { slug } = useParams()
-  const post = posts.find((p) => p.slug === slug)
+  const { slug } = useParams();
+  const post = posts.find((p) => p.slug === slug);
 
-  if (!post) return <NotFound />
+  if (!post) return <NotFound />;
 
   const related = posts
     .filter((p) => p.category === post.category && p.id !== post.id)
-    .slice(0, 3)
+    .slice(0, 3);
 
   return (
     <>
@@ -39,7 +39,11 @@ export default function BlogDetails() {
 
         <div className="row">
           {post.tags.map((t) => (
-            <Link key={t} className="chip" to={`/blog?q=${encodeURIComponent(t)}`}>
+            <Link
+              key={t}
+              className="chip"
+              to={`/blog?q=${encodeURIComponent(t)}`}
+            >
               {t}
             </Link>
           ))}
@@ -57,5 +61,5 @@ export default function BlogDetails() {
         </section>
       )}
     </>
-  )
+  );
 }

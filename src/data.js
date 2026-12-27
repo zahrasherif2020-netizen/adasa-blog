@@ -1,4 +1,4 @@
-import raw from './posts.json'
+import raw from "./posts.json";
 
-export const { posts, siteInfo } = raw
-export const categories = raw.categories.map(c => c.name)
+export const { posts, siteInfo } = raw;
+export const categories = raw.categories.map((c) => c.name);

@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
+import { Link, NavLink, Outlet, ScrollRestoration } from "react-router-dom";
 import {
   FaCamera,
   FaMagnifyingGlass,
@@ -6,21 +6,21 @@ import {
   FaGithub,
   FaLinkedin,
   FaYoutube,
-} from 'react-icons/fa6'
-import { siteInfo, categories } from '../data'
+} from "react-icons/fa6";
+import { siteInfo, categories } from "../data";
 
 const links = [
-  ['/', 'الرئيسية'],
-  ['/blog', 'المدونة'],
-  ['/about', 'من نحن'],
-]
+  ["/", "الرئيسية"],
+  ["/blog", "المدونة"],
+  ["/about", "من نحن"],
+];
 
 const icons = {
   twitter: FaXTwitter,
   github: FaGithub,
   linkedin: FaLinkedin,
   youtube: FaYoutube,
-}
+};
 
 export default function Layout() {
   return (
@@ -28,18 +28,17 @@ export default function Layout() {
       <header>
         <Link to="/" className="logo">
           <FaCamera />
-          
+
           <span>
             <b>{siteInfo.name}</b>
             <small>{siteInfo.tagline}</small>
           </span>
-          <strong style={{ color: '#ff6900' }}>Made by youssef</strong>
+          <strong style={{ color: "#ff6900" }}>Made by youssef</strong>
         </Link>
 
         <nav>
-          
           {links.map(([to, t]) => (
-            <NavLink key={to} to={to} end={to === '/'}>
+            <NavLink key={to} to={to} end={to === "/"}>
               {t}
             </NavLink>
           ))}
@@ -65,14 +64,14 @@ export default function Layout() {
           <p>{siteInfo.description}</p>
           <div className="row">
             {Object.entries(siteInfo.social).map(([k, url]) => {
-              const Icon = icons[k]
+              const Icon = icons[k];
               return (
                 Icon && (
                   <a key={k} className="icon" href={url} aria-label={k}>
                     <Icon />
                   </a>
                 )
-              )
+              );
             })}
           </div>
         </div>
@@ -98,5 +97,5 @@ export default function Layout() {
 
       <ScrollRestoration />
     </>
-  )
+  );
 }

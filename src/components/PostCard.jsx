@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom'
-import { FaArrowLeft, FaClock } from 'react-icons/fa6'
+import { Link } from "react-router-dom";
+import { FaArrowLeft, FaClock } from "react-icons/fa6";
 
 export const arDate = (d) =>
-  new Date(d).toLocaleDateString('ar-EG', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+  new Date(d).toLocaleDateString("ar-EG", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 export default function PostCard({ post }) {
   return (
@@ -35,5 +35,5 @@ export default function PostCard({ post }) {
         </div>
       </div>
     </Link>
-  )
+  );
 }
